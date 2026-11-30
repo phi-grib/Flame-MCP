@@ -1,0 +1,1 @@
+"""Flame MCP resource modules."""

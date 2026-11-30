@@ -1,0 +1,20 @@
+# systemd *user* unit.  Install with:
+#   cp deploy/flame-mcp.service ~/.config/systemd/user/
+#   systemctl --user daemon-reload && systemctl --user enable --now flame-mcp
+# %h expands to the user's home directory; adjust the checkout path if needed.
+[Unit]
+Description=Flame QSAR MCP Server
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/flame-mcp
+EnvironmentFile=-%h/flame-mcp/.env
+ExecStart=%h/flame-mcp/.venv/bin/python -m uvicorn flame_mcp.transport.websocket:app --host 127.0.0.1 --port 8004
+Restart=on-failure
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=default.target
