@@ -246,7 +246,7 @@ The server has **no authentication** and proxies to a Flame API that can delete 
 
 Add to your Agent's MCP configuration file:
 
-HTTP (e.g. Hermes Agent, `config.yaml`):
+HTTP (e.g. `config.yaml`):
 
 ```yaml
 mcp_servers:
@@ -286,7 +286,7 @@ The reusable workflows live in [`skills/`](skills/). They are separate from the 
 | [`flame-model-release`](skills/flame-model-release/SKILL.md) | Approved publication, read-back and archive verification (writes require authorization) |
 | [`flame-chemical-space`](skills/flame-chemical-space/SKILL.md) | Similarity and profiling for exploration, not a safety conclusion |
 
-Hermes can load them from this checkout without copying by adding the absolute path to this repository's `skills/` directory to its `skills.external_dirs` setting (see the [Hermes skills documentation](https://hermes-agent.nousresearch.com/docs/user-guide/features/skills#external-skill-directories)). Installed local skills of the same name take precedence. The safer-chemical-substitution skill remains a separate assessment workflow: it may use `flame-prediction` for a defensible evidence gap if installed, but predictions are not required and never override measured or regulatory evidence.
+The Agent can load them from this checkout without copying by adding the absolute path to this repository's `skills/` directory to its `skills.external_dirs` setting. Installed local skills of the same name take precedence. The safer-chemical-substitution skill remains a separate assessment workflow: it may use `flame-prediction` for a defensible evidence gap if installed, but predictions are not required and never override measured or regulatory evidence.
 
 ## Development
 
